@@ -51,6 +51,7 @@
 <div class="mobile-nav"><a href="#home"><b>⌂</b>Discover</a><a href="#creators"><b>◉</b>Creators</a><a href="#collab"><b>＋</b>Collab</a><a href="#beats"><b>♫</b>Beats</a></div>
 <div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Join NEXTWAVE</h2><button class="close" onclick="closeModal()">×</button></div><form id="creatorForm" onsubmit="submitForm(event)"><div class="field"><label for="name">Your name / artist name</label><input id="name" required placeholder="What should we call you?"></div><div class="field"><label for="role">I am a...</label><select id="role"><option>Artist / vocalist</option><option>Music producer</option><option>Songwriter</option><option>Sound engineer</option><option>Manager / industry creative</option></select></div><div class="field"><label for="genre">Main genre</label><input id="genre" placeholder="e.g. Afrobeats, R&B, Hip-hop"></div><div class="field"><label for="city">City / country</label><input id="city" placeholder="e.g. Lagos, Nigeria"></div><div class="field"><label for="bio">A little about your sound</label><textarea id="bio" placeholder="Tell the community what you create..."></textarea></div><button class="btn primary" type="submit" style="width:100%">Preview my creator profile</button></form><div class="notice">Prototype only: this form creates a temporary preview in this page. It does not create an account, save or send your information.</div></div></div>
 <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const wave=document.getElementById('wave');for(let i=0;i<42;i++){let b=document.createElement('i');b.style.setProperty('--h',(8+Math.abs(Math.sin(i*.57))*34)+'px');wave.appendChild(b)}
 function showModal(kind){document.getElementById('modalTitle').textContent=kind==='profile'?'Build your creator profile':'Join NEXTWAVE';document.getElementById('modalBack').classList.add('show')}
@@ -58,4 +59,10 @@ function closeModal(){document.getElementById('modalBack').classList.remove('sho
 let toastTimer;function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function submitForm(e){e.preventDefault();let n=document.getElementById('name').value.trim(),r=document.getElementById('role').value,g=document.getElementById('genre').value.trim()||'Music creator',c=document.getElementById('city').value.trim()||'Location not added',b=document.getElementById('bio').value.trim()||'Ready to connect and create.';closeModal();let card=document.createElement('article');card.className='creator';card.innerHTML='<div class="creator-top"><div class="avatar">✨</div><div><h3></h3><div class="sub"></div></div></div><div class="tagrow"><span class="tag"></span></div><p></p><div class="cardfoot"><span class="pill">Local preview</span></div>';card.querySelector('h3').textContent=n;card.querySelector('.sub').textContent=r+' · '+c;card.querySelector('.tag').textContent=g;card.querySelector('p').textContent=b;document.querySelector('#creators .cards').prepend(card);document.getElementById('creatorForm').reset();document.querySelector('#creators').scrollIntoView({behavior:'smooth'});toast('Your temporary creator profile preview is ready!')}
 </script>
+  const SUPABASE_URL = 'sb_publishable_Xa84_XYdDTVM0xW7gjPtcA_pTlXuCcH ';
+const SUPABASE_PUBLISHABLE_KEY = 'https://kmofpmskxadpntbvfgvc.supabase.co/rest/v1/';
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 </body></html>
