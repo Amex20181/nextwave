@@ -49,19 +49,60 @@
   <footer class="footer"><div>© 2026 NEXTWAVE · DISCOVER • CREATE • CONNECT</div><div>Built for the next generation of music creators.</div></footer>
 </main>
 <div class="mobile-nav"><a href="#home"><b>⌂</b>Discover</a><a href="#creators"><b>◉</b>Creators</a><a href="#collab"><b>＋</b>Collab</a><a href="#beats"><b>♫</b>Beats</a></div>
-<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Join NEXTWAVE</h2><button class="close" onclick="closeModal()">×</button></div><form id="creatorForm" onsubmit="submitForm(event)"><div class="field"><label for="name">Your name / artist name</label><input id="name" required placeholder="What should we call you?"></div><div class="field"><label for="role">I am a...</label><select id="role"><<option value="">Choose your account type</option>
-<option value="artist">Artist</option>
-<option value="producer">Music Producer</option>
-<option value="both">Both Artist & Producer</option></select></div><div class="field"><label for="genre">Main genre</label><input id="genre" placeholder="e.g. Afrobeats, R&B, Hip-hop"></div><div class="field"><label for="city">City / country</label><input id="city" placeholder="e.g. Lagos, Nigeria"></div><div class="field"><label for="bio">A little about your sound</label><textarea id="bio" placeholder="Tell the community what you create..."></textarea></div><button class="btn primary" type="submit" style="width:100%">Create my NEXTWAVE account</button>< 
-/form><div class="notice">Prototype only: this form creates a temporary preview in this page. It does not create an account, save or send your information.</div><
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
-<label for="email">Email address</label>
-<input id="email" type="email" required>
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Join NEXTWAVE</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
 
-<label for="password">Password</label>
-<input id="password" type="password" minlength="6" required>
+    <form id="creatorForm" onsubmit="submitForm(event)">
+      <div class="field">
+        <label for="name">Your name / artist name</label>
+        <input id="name" required placeholder="What should we call you?">
+      </div>
 
-</form>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+      <div class="field">
+        <label for="role">I am a...</label>
+        <select id="role" required>
+          <option value="">Choose your account type</option>
+          <option value="artist">Artist</option>
+          <option value="producer">Music Producer</option>
+          <option value="both">Both Artist & Producer</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="genre">Main genre</label>
+        <input id="genre" placeholder="e.g. Afrobeats, R&B, Hip-hop">
+      </div>
+
+      <div class="field">
+        <label for="city">City / country</label>
+        <input id="city" placeholder="e.g. Lagos, Nigeria">
+      </div>
+
+      <div class="field">
+        <label for="bio">A little about your sound</label>
+        <textarea id="bio" placeholder="Tell the community what you create..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="6" required>
+      </div>
+
+      <button class="btn primary" type="submit" style="width:100%">
+        Create my NEXTWAVE account
+      </button>
+    </form>
+  </div>
+</div>                             
 
 <div class="toast" id="toast"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -120,11 +161,14 @@ async function submitForm(e) {
     toast(error.message || 'Something went wrong. Please try again.');
   }
 }
-</script>
-  const SUPABASE_URL = 'sb_publishable_Xa84_XYdDTVM0xW7gjPtcA_pTlXuCcH ';
-const SUPABASE_PUBLISHABLE_KEY = 'https://kmofpmskxadpntbvfgvc.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://kmofpmskxadpntbvfgvc.supabase.co';
+';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Xa84_XYdDTVM0xW7gjPtcA_pTlXuCcH';
+
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+</script>
+ 
 </body></html>
