@@ -16,7 +16,7 @@
 <header class="topbar shell">
   <div class="brand"><div class="brandmark">N</div>NEXT<span>WAVE</span></div>
   <nav><a class="active" href="#home">Discover</a><a href="#creators">Creators</a><a href="#collab">Collaborate</a><a href="#beats">Beat market</a></nav>
-  <div class="top-actions"><button class="btn" onclick="showModal('profile')">Create profile</button><button class="btn primary" onclick="showModal('join')">Join NEXTWAVE</button></div>
+  <div class="top-actions"><button class="btn" onclick="showModal('profile')">Create profile</button><button class="btn" onclick="showModal('login')">Sign in</button><button class="btn primary" onclick="showModal('join')">Join NEXTWAVE</button></div>
 </header>
 <main class="shell" id="home">
   <div class="hero">
@@ -101,6 +101,19 @@
         Create my NEXTWAVE account
       </button>
     </form>
+    <form id="loginForm" style="display:none" onsubmit="submitLogin(event)">
+  <div class="field">
+    <label for="loginEmail">Email address</label>
+    <input id="loginEmail" type="email" required>
+  </div>
+  <div class="field">
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" required>
+  </div>
+  <button class="btn primary" type="submit" style="width:100%">
+    Sign in to NEXTWAVE
+  </button>
+</form>
   </div>
 </div>                             
 
@@ -108,8 +121,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const wave=document.getElementById('wave');for(let i=0;i<42;i++){let b=document.createElement('i');b.style.setProperty('--h',(8+Math.abs(Math.sin(i*.57))*34)+'px');wave.appendChild(b)}
-function showModal(kind){document.getElementById('modalTitle').textContent=kind==='profile'?'Build your creator profile':'Join NEXTWAVE';document.getElementById('modalBack').classList.add('show')}
-function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+function showModal(kind){
+  const login = kind === 'login';
+  document.getElementById('modalTitle').textContent = login ? 'Welcome back' : kind === 'profile' ? 'Build your creator profile' : 'Join NEXTWAVE';
+  document.getElementById('creatorForm').style.display = login ? 'none' : 'block';
+  document.getElementById('loginForm').style.display = login ? 'block' : 'none';
+  document.getElementById('modalBack').classList.add('show');
+}function closeModal(){document.getElementById('modalBack').classList.remove('show')}
 let toastTimer;function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 async function submitForm(e) {
   e.preventDefault();
@@ -119,7 +137,6 @@ async function submitForm(e) {
   const genre = document.getElementById('genre').value.trim();
   const city = document.getElementById('city').value.trim();
   const bio = document.getElementById('bio').value.trim();
-
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
 
@@ -161,7 +178,28 @@ async function submitForm(e) {
     toast(error.message || 'Something went wrong. Please try again.');
   }
 }
-const SUPABASE_URL = 'https://kmofpmskxadpntbvfgvc.supabase.co';
+async function submitLogin(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    closeModal();
+    document.getElementById('loginForm').reset();
+    toast('Welcome back to NEXTWAVE!');
+  } catch (error) {
+    toast(error.message || 'Unable to sign in. Please try again.');
+  }
+}
+  const SUPABASE_URL = 'https://kmofpmskxadpntbvfgvc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Xa84_XYdDTVM0xW7gjPtcA_pTlXuCcH';
 
 const supabaseClient = window.supabase.createClient(
